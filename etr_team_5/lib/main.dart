@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'auth.dart';
 import 'mock_data.dart';
 import 'screens/role_select_screen.dart';
+import 'app_theme.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -59,7 +60,7 @@ class _YouthAppState extends State<YouthApp> {
         navigatorKey: navigatorKey,
         title: 'Youth Program App',
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(colorSchemeSeed: Colors.indigo, useMaterial3: true),
+        theme: YouthTheme.light,
         builder: (context, child) => Listener(
           behavior: HitTestBehavior.translucent,
           onPointerDown: (_) => _reset(),

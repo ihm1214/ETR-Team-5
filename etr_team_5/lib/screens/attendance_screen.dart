@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../mock_data.dart';
 import '../models.dart';
 import '../widgets.dart';
+import '../app_theme.dart';
 
 class AttendanceScreen extends StatefulWidget {
   const AttendanceScreen({super.key, required this.event});
@@ -106,11 +107,48 @@ class _AttendanceScreenState extends State<AttendanceScreen> {
     final roster = db.students
         .where((s) => widget.event.enrolled.contains(s.id) && s.name.toLowerCase().contains(_q.toLowerCase()))
         .toList();
+        final checkedIn = roster.where((s) => s.present).length;
 
     return Scaffold(
       appBar: AppBar(title: Text('${widget.event.name} attendance'), actions: const [OnlineToggle()]),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         const OfflineBanner(),
+        Card(
+  child: Padding(
+    padding: const EdgeInsets.all(16),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            const Text(
+              'Attendance progress',
+              style: TextStyle(fontWeight: FontWeight.w700),
+            ),
+            Text(
+              '$checkedIn/${roster.length}',
+              style: const TextStyle(
+                color: YouthTheme.indigo,
+                fontWeight: FontWeight.w800,
+                fontSize: 18,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+        LinearProgressIndicator(
+          value: roster.isEmpty ? 0 : checkedIn / roster.length,
+        ),
+        const SizedBox(height: 6),
+        Text(
+          '${roster.length - checkedIn} students not checked in',
+          style: const TextStyle(color: Colors.grey, fontSize: 12),
+        ),
+      ],
+    ),
+  ),
+),
         TextField(
           decoration: const InputDecoration(prefixIcon: Icon(Icons.search), hintText: 'Search students', border: OutlineInputBorder()),
           onChanged: (v) => setState(() => _q = v),
