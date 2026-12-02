@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class YouthTheme {
@@ -24,11 +23,22 @@ class YouthTheme {
   static const Color muted = Color(0xFF8490A8);
   static const Color border = Color(0xFFE9ECF4);
 
+  // Sidebar
+  static const Color sidebarTop = Color(0xFF111C4E);
+  static const Color sidebarBottom = Color(0xFF241F66);
+  static const Color sidebarAccent = Color(0xFF8F82FF);
+
   // Gradients
   static const LinearGradient primaryGradient = LinearGradient(
     colors: [Color(0xFF293D83), Color(0xFF7056D9)],
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
+  );
+
+  static const LinearGradient sidebarGradient = LinearGradient(
+    colors: [sidebarTop, sidebarBottom],
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
   );
 
   static const LinearGradient blueGradient = LinearGradient(
@@ -55,6 +65,31 @@ class YouthTheme {
     end: Alignment.bottomRight,
   );
 
+  // Shadows
+  static List<BoxShadow> get softShadow => [
+        BoxShadow(
+          color: const Color(0xFF1B2559).withValues(alpha: 0.05),
+          blurRadius: 24,
+          offset: const Offset(0, 8),
+        ),
+        BoxShadow(
+          color: const Color(0xFF1B2559).withValues(alpha: 0.03),
+          blurRadius: 4,
+          offset: const Offset(0, 1),
+        ),
+      ];
+
+  static List<BoxShadow> glow(Color c) => [
+        BoxShadow(
+          color: c.withValues(alpha: 0.35),
+          blurRadius: 22,
+          offset: const Offset(0, 10),
+        ),
+      ];
+
+  /// A pale tinted background for a given accent color.
+  static Color tint(Color c, [double alpha = 0.12]) => c.withValues(alpha: alpha);
+
   static ThemeData get light {
     final scheme = ColorScheme.fromSeed(
       seedColor: purple,
@@ -69,6 +104,9 @@ class YouthTheme {
       useMaterial3: true,
       colorScheme: scheme,
       scaffoldBackgroundColor: background,
+      fontFamilyFallback: const ['Inter', 'SF Pro Display', 'Segoe UI', 'Roboto'],
+      splashFactory: InkRipple.splashFactory,
+      dividerColor: border,
 
       appBarTheme: const AppBarTheme(
         backgroundColor: background,
@@ -95,6 +133,8 @@ class YouthTheme {
         ),
       ),
 
+      dividerTheme: const DividerThemeData(color: border, thickness: 1, space: 1),
+
       textTheme: const TextTheme(
         headlineLarge: TextStyle(
           fontSize: 32,
@@ -106,11 +146,13 @@ class YouthTheme {
           fontSize: 27,
           fontWeight: FontWeight.w800,
           color: navy,
+          letterSpacing: -0.6,
         ),
         titleLarge: TextStyle(
           fontSize: 21,
           fontWeight: FontWeight.w800,
           color: navy,
+          letterSpacing: -0.3,
         ),
         titleMedium: TextStyle(
           fontSize: 16,
@@ -134,17 +176,15 @@ class YouthTheme {
           backgroundColor: purple,
           foregroundColor: Colors.white,
           minimumSize: const Size(0, 52),
-          padding: const EdgeInsets.symmetric(
-            horizontal: 20,
-            vertical: 14,
-          ),
+          padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
           elevation: 0,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(14),
           ),
           textStyle: const TextStyle(
             fontSize: 14,
             fontWeight: FontWeight.w700,
+            letterSpacing: 0.1,
           ),
         ),
       ),
@@ -152,10 +192,12 @@ class YouthTheme {
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
           foregroundColor: navy,
+          backgroundColor: Colors.white,
           minimumSize: const Size(0, 50),
+          padding: const EdgeInsets.symmetric(horizontal: 20),
           side: const BorderSide(color: border),
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(15),
+            borderRadius: BorderRadius.circular(14),
           ),
           textStyle: const TextStyle(fontWeight: FontWeight.w700),
         ),
@@ -168,37 +210,49 @@ class YouthTheme {
         ),
       ),
 
+      iconButtonTheme: IconButtonThemeData(
+        style: IconButton.styleFrom(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+          ),
+        ),
+      ),
+
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: Colors.white,
-        contentPadding: const EdgeInsets.symmetric(
-          horizontal: 16,
-          vertical: 17,
-        ),
+        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 17),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: border),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: border),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: purple, width: 1.8),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(14),
           borderSide: const BorderSide(color: coral),
         ),
+        focusedErrorBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: coral, width: 1.8),
+        ),
         labelStyle: const TextStyle(color: muted),
+        hintStyle: const TextStyle(color: muted),
         prefixIconColor: muted,
+        suffixIconColor: muted,
       ),
 
       chipTheme: ChipThemeData(
         backgroundColor: const Color(0xFFF0EEFF),
         selectedColor: purple,
         side: BorderSide.none,
+        labelStyle: const TextStyle(fontWeight: FontWeight.w700),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(10),
         ),
@@ -209,28 +263,73 @@ class YouthTheme {
         backgroundColor: navy,
         contentTextStyle: const TextStyle(color: Colors.white),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(15),
+          borderRadius: BorderRadius.circular(14),
         ),
       ),
 
       dialogTheme: DialogThemeData(
         backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(24),
         ),
       ),
 
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: false,
+      ),
+
+      popupMenuTheme: PopupMenuThemeData(
+        color: Colors.white,
+        surfaceTintColor: Colors.transparent,
+        elevation: 8,
+        shadowColor: const Color(0x33172554),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: border),
+        ),
+      ),
+
+      drawerTheme: const DrawerThemeData(
+        backgroundColor: sidebarTop,
+        surfaceTintColor: Colors.transparent,
+        width: 288,
+        shape: RoundedRectangleBorder(),
+      ),
+
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: navy,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        textStyle: const TextStyle(
+          color: Colors.white,
+          fontSize: 12,
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: Colors.white,
+        surfaceTintColor: Colors.transparent,
         indicatorColor: const Color(0xFFEAE6FF),
         elevation: 0,
+        height: 68,
         labelBehavior: NavigationDestinationLabelBehavior.alwaysShow,
-        labelTextStyle: WidgetStateProperty.all(
-          const TextStyle(
+        labelTextStyle: WidgetStateProperty.resolveWith((states) {
+          final on = states.contains(WidgetState.selected);
+          return TextStyle(
             fontSize: 11,
             fontWeight: FontWeight.w700,
-          ),
-        ),
+            color: on ? purple : muted,
+          );
+        }),
+        iconTheme: WidgetStateProperty.resolveWith((states) {
+          final on = states.contains(WidgetState.selected);
+          return IconThemeData(color: on ? purple : muted, size: 24);
+        }),
       ),
 
       progressIndicatorTheme: const ProgressIndicatorThemeData(
@@ -250,6 +349,7 @@ class YouthTheme {
           }
           return const Color(0xFFE5E7EF);
         }),
+        trackOutlineColor: WidgetStateProperty.all(Colors.transparent),
       ),
 
       checkboxTheme: CheckboxThemeData(
@@ -260,6 +360,12 @@ class YouthTheme {
           if (states.contains(WidgetState.selected)) return purple;
           return Colors.white;
         }),
+      ),
+
+      scrollbarTheme: ScrollbarThemeData(
+        thickness: WidgetStateProperty.all(6),
+        radius: const Radius.circular(10),
+        thumbColor: WidgetStateProperty.all(const Color(0x33172554)),
       ),
     );
   }

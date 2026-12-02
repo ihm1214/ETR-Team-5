@@ -58,7 +58,7 @@ class _YouthAppState extends State<YouthApp> {
   @override
   Widget build(BuildContext context) => MaterialApp(
         navigatorKey: navigatorKey,
-        title: 'Youth Program App',
+        title: 'Youth Program',
         debugShowCheckedModeBanner: false,
         theme: YouthTheme.light,
         builder: (context, child) => Listener(
